@@ -1,0 +1,19 @@
+# Prevent direct access to config file
+<Files "config.php">
+    Require all denied
+</Files>
+
+# Hide .htaccess itself
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# Custom error pages (optional)
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
